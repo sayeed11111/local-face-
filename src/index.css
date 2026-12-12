@@ -1,0 +1,71 @@
+/* Satoshi = font from the Figma. Manrope = fallback for Cyrillic letters (Satoshi has no Russian glyphs). */
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap');
+@import "tailwindcss";
+
+/* Design tokens from the Figma */
+@theme {
+  --color-accent: #ab572d;   /* copper: buttons, section titles, prices */
+  --color-caret: #525252;    /* slider arrows */
+  --color-field: #1d1d1d;    /* input background */
+  --color-line: #333333;     /* footer divider */
+  --font-sans: 'Satoshi', 'Manrope', system-ui, sans-serif;
+}
+
+/* hover styles only for mouse users; touch users always see the buttons */
+@custom-variant can-hover (@media (hover: hover) and (pointer: fine));
+
+/* Page container: 1236px content, like the Figma (102px side margins on a 1440px screen) */
+@utility wrap {
+  width: 100%;
+  max-width: calc(1236px + 40px);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+:root {
+  --header-h: 80px;
+}
+
+@media (width >= 64rem) {
+  :root {
+    --header-h: 111px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Slider arrows (CaretLeft / CaretRight from the Figma) */
+.slider-arrow {
+  display: none;
+  flex-shrink: 0;
+  color: var(--color-caret);
+  transition: color 0.2s, opacity 0.2s;
+}
+
+.slider-arrow:hover {
+  color: #fff;
+}
+
+.slider-arrow.swiper-button-disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+@media (width >= 48rem) {
+  .slider-arrow {
+    display: block;
+  }
+}
