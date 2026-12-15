@@ -1,17 +1,18 @@
-# React + Vite
+# Local Face — Our Blog Collection
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Figma'dagi **Local Face | Perfume store web UI** maketining "Blogs collection" sahifasi asosida qilingan bitta sahifali sayt (React 19 + Vite 7).
 
-Currently, two official plugins are available:
+## Imkoniyatlar
+- Figma'dagi rasmlar, ranglar, o'lchamlar va shriftlar (Satoshi, Inter) bir-ga-bir
+- Rasm yoki **Read More** bosilsa — to'liq maqola modal oynada (Figma "Blog page" maketi), rasm kartadan silliq kattalashib ochiladi
+- Modalda **Previous / Next Post**, `Esc` — yopish, `←` `→` — maqolalar orasida o'tish
+- Qidiruv (topilgan so'z belgilanadi), **Filter by Category** va **Sort by** menyulari
+- **Load More** — skeleton yuklanish animatsiyasi bilan
+- Scroll bo'yicha paydo bo'lish animatsiyalari, header kichrayishi, scroll progress chizig'i
+- Newsletter formasi (email tekshiruvi), moslashuvchan (mobil) dizayn, `prefers-reduced-motion` qo'llab-quvvatlanadi
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-# local-face-
+## Ishga tushirish
+```bash
+npm install
+npm run dev
+```
