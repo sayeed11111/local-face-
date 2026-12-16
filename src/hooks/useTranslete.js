@@ -1,13 +1,15 @@
-import { createContext, useContext } from 'react'
+// Shop pages translate by the English sentence. The language itself comes from the header switcher.
+import { useI18n } from '../components/useI18n.js'
 import { russian } from '../data/translations'
+import { uzbek } from '../data/uz'
 
-export const Language = createContext(null)
+const dictionaries = { ru: russian, uz: uzbek }
 
 export function useTranslete() {
-  const [lang, setLang] = useContext(Language)
-  const t = text => lang === 'ru' ? russian[text] ?? text : text
-  const money = amount => lang === 'en' ? '$ ' + amount.toFixed(2) : new Intl.NumberFormat(lang === 'ru' ? 'ru-RU' : 'en-US', {
-    style: 'currency', currency: 'USD'
-  }).format(amount)
+  const { lang, setLang } = useI18n()
+  const t = text => dictionaries[lang]?.[text] ?? text
+  const money = amount => lang === 'ru'
+    ? new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'USD' }).format(amount)
+    : '$ ' + amount.toFixed(2)
   return { t, lang, setLang, money }
 }

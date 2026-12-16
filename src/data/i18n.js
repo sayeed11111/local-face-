@@ -53,6 +53,8 @@ export const translations = {
       bagInfo: 'Items in your bag: {n}',
       clearBag: 'Clear bag',
       noResults: 'No perfumes found',
+      openBag: 'Open bag',
+      wishEmpty: 'Your wishlist is empty',
     },
 
     breadcrumbs: { home: 'Home', products: 'Products', about: 'About Us', services: 'Services', blog: 'Blog' },
@@ -294,6 +296,8 @@ export const translations = {
       bagInfo: 'Товаров в корзине: {n}',
       clearBag: 'Очистить корзину',
       noResults: 'Ничего не найдено',
+      openBag: 'Открыть корзину',
+      wishEmpty: 'В избранном пока пусто',
     },
 
     breadcrumbs: { home: 'Главная', products: 'Товары', about: 'О нас', services: 'Услуги', blog: 'Блог' },
@@ -535,6 +539,8 @@ export const translations = {
       bagInfo: 'Savatdagi mahsulotlar: {n}',
       clearBag: 'Savatni tozalash',
       noResults: 'Hech narsa topilmadi',
+      openBag: 'Savatni ochish',
+      wishEmpty: 'Sevimlilar hozircha bo‘sh',
     },
 
     breadcrumbs: { home: 'Bosh sahifa', products: 'Mahsulotlar', about: 'Biz haqimizda', services: 'Xizmatlar', blog: 'Blog' },

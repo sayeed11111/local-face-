@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useI18n } from './useI18n.js'
 import { CopyrightIcon, SocialIcon } from './icons.jsx'
 import { socials } from '../data/socials.js'
@@ -6,7 +7,7 @@ import logo from '../assets/logo.svg'
 import footerBg from '../assets/home/footer-bg.webp'
 
 // links for the "Pages" column: About Us, Shop, Contact Us, Services, Blog
-const pageLinks = ['#about', '#shop', '#contact', '#collections', '#blog']
+const pageLinks = ['/#about', '/products', { hash: '#contact' }, '/#collections', '/blog']
 const YEAR = new Date().getFullYear()
 
 export default function Footer() {
@@ -32,9 +33,9 @@ export default function Footer() {
         <div className="flex flex-col gap-12 lg:flex-row lg:gap-[146px]">
           {/* Newsletter */}
           <div className="flex w-full flex-col gap-[26px] lg:w-[333px] lg:shrink-0">
-            <a href="#home" className="flex h-[41px] w-fit items-center" aria-label="Local Face">
+            <Link to="/" className="flex h-[41px] w-fit items-center" aria-label="Local Face">
               <img src={logo} alt="Local Face" width="172" height="27" />
-            </a>
+            </Link>
             <h2 className="text-2xl font-medium leading-8">{t.footer.newsletterTitle}</h2>
             <p className="max-w-[304px] text-base leading-[22px]">{t.footer.newsletterText}</p>
             <div>
@@ -69,9 +70,11 @@ export default function Footer() {
                 <ul className="mt-2.5 flex flex-col gap-2.5 text-base leading-[22px]">
                   {col.items.map((label, i) => (
                     <li key={label}>
-                      <a href={c === 3 ? pageLinks[i] : '#'} className="transition hover:text-accent">
-                        {label}
-                      </a>
+                      {c === 3 ? (
+                        <Link to={pageLinks[i]} className="transition hover:text-accent">{label}</Link>
+                      ) : (
+                        <span>{label}</span> // no page for these yet
+                      )}
                     </li>
                   ))}
                 </ul>

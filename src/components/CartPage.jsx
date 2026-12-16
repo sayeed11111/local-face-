@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCart } from '../hooks/useCart'
+import { recordShopOrder } from '../admin/store'
 import { useAddressBook } from '../hooks/useAddressBook'
 import { useTranslete } from '../hooks/useTranslete'
 import { steps, addressText, shipping, freeFrom, fields } from '../data/checkout'
@@ -56,8 +57,9 @@ export default function CartPage() {
       if (!addresses.confirm()) return
     }
     if (step < 2) return go(step + 1)
-    setOrder({ id: crypto.randomUUID().slice(0,8).toUpperCase(), date: new Date(),
-      lines, address, method: shipping[delivery], fee, total: total + fee, payment })
+    const id = crypto.randomUUID().slice(0,8).toUpperCase()
+    setOrder({ id, date: new Date(), lines, address, method: shipping[delivery], fee, total: total + fee, payment })
+    recordShopOrder({ id, customer: address.name, lines, total: total + fee }) // shows up in /admin
     clear()
     go(0)
   }

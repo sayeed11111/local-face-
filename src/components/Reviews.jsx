@@ -36,7 +36,7 @@ export default function Reviews({ product }) {
       </div>
       <div className="rating-total">
         <Stars rating={Math.round(score)} />
-        <p className="text-2xl">{Number(score.toFixed(2))} {lang === 'ru' ? 'из' : 'out of'} 5</p>
+        <p className="text-2xl">{Number(score.toFixed(2))} {{ ru: 'из', uz: '/' }[lang] ?? 'out of'} 5</p>
         {product.slug === 'luxurious-elixir' && <p className="mt-3">{t('99% of reviewers recommend this product')}</p>}
         <p className="mt-3 flex flex-wrap gap-x-10">{count} {t('reviews')}
           <button onClick={() => setWriting(true)}>＋ {t('Add a Review')}</button>

@@ -81,7 +81,9 @@ function Details({ product, description }) {
     <h2>{t('Product Details')}</h2>
     <p>{description} {copy(0)}</p>
     <h2>{t('The Golden Overture')}</h2>
-    <p>{featured ? copy(1) : lang === 'ru'
+    <p>{featured ? copy(1) : lang === 'uz'
+      ? `Yuqori nota — ${top}. Atir qalbida ${heart.toLowerCase()} notasi ochiladi. Kompozitsiyani ${base.toLowerCase()} yakunlaydi.`
+      : lang === 'ru'
       ? `Верхняя нота — ${top}. Сердце аромата раскрывается нотой «${heart}». Завершает композицию ${base.toLowerCase()}.`
       : `${top} introduces ${t(product.name)}. A heart of ${heart.toLowerCase()} gives way to a soft base of ${base.toLowerCase()}.`}</p>
     <h2>{t('Key Notes')}</h2>
@@ -127,9 +129,11 @@ export default function ProductDetailPage() {
   if (!product) return <main className="page-shell py-24">
     <h1>{t('Fragrance not found')}</h1><Link to="/products">{t('Return to products')}</Link>
   </main>
-  const description = lang === 'ru'
-    ? t(product.name) + ' — композиция с нотами: ' + product.notes.map(t).join(', ') + '.'
-    : product.description
+  const notes = product.notes.map(t).join(', ')
+  const description = {
+    ru: t(product.name) + ' — композиция с нотами: ' + notes + '.',
+    uz: t(product.name) + ' tarkibidagi notalar: ' + notes + '.',
+  }[lang] ?? product.description
 
   return <main className="page-shell">
     <ProductTrail product={product} />

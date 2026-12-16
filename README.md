@@ -1,17 +1,39 @@
-# React + Vite
+# Local Face
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Atir do'koni sayti (React + Vite + Tailwind).
 
-Currently, two official plugins are available:
+## Ishga tushirish
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## Sahifalar
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Manzil | Sahifa | Kodi |
+|---|---|---|
+| `/` | Bosh sahifa | `src/pages/Home.jsx` |
+| `/products`, `/products/:slug` | Do'kon va mahsulot | `src/components/Product*.jsx` |
+| `/cart` | Savat va buyurtma | `src/components/Cart*.jsx` |
+| `/blog` | Blog | `src/blog/` |
+| `/admin` | Admin panel | `src/admin/` |
 
-## Expanding the Oxlint configuration
+Header va footer bitta: `src/layout/SiteLayout.jsx`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-# local-face-
+## Yangi ish qanday qo'shiladi
+
+1. Har doim oxirgi `birlashtirish` (yoki u qo'shilgandan keyin `main`) holatidan yangi branch oching.
+   Eski branch'lar (`Javani`, `blog-page`, `oqil`) ustida ishlamang: fayllar joyi o'zgargan.
+2. Alohida loyiha yaratmang: sahifangizni shu loyiha ichiga qo'shing.
+3. Yangi sahifa: faylni yarating, keyin `src/App.jsx` ga bitta `<Route>` qo'shing.
+4. O'z header/footer'ingizni yozmang.
+5. Matnlarni uch tilda yozing (EN / RU / UZ): `src/data/i18n.js`.
+
+## Muhim
+
+Server hali yo'q, shuning uchun:
+
+- admin panel ma'lumotlari va buyurtmalar faqat shu brauzerda saqlanadi;
+- admin paneldagi mahsulot o'zgarishlari saytdagi katalogga ta'sir qilmaydi;
+- admin login faqat sinov uchun, uni chetlab o'tish mumkin. Haqiqiy himoya uchun server kerak.

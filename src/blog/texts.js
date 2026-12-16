@@ -1,0 +1,103 @@
+// Blog page interface texts in the three site languages. Article texts themselves are English only.
+import { useI18n } from '../components/useI18n.js'
+import { CATEGORIES } from './posts.js'
+
+const texts = {
+  en: {
+    locale: 'en-US',
+    home: 'Home',
+    blog: 'Blog',
+    title: 'Our Blog Collection',
+    introTitle: 'Discover the Art of Perfumery',
+    intro: [
+      "Welcome to Local Face's Perfumery Blog Collection! Here, we invite you to immerse yourself in the captivating world of fragrances, where each blog post is a sensory journey that unveils the magic and allure of perfumes. Our team of fragrance enthusiasts, industry experts, and perfumers have curated an array of captivating articles to enrich your understanding and appreciation for these olfactory delights.",
+      'At Local Face, we believe that perfumery is an extraordinary fusion of art, science, and emotion. Our passion for exquisite fragrances has inspired us to curate a treasure trove of blog posts, each designed to ignite your senses and deepen your appreciation for these olfactory wonders.',
+    ],
+    search: 'Search here',
+    clear: 'Clear',
+    filter: 'Filter by Category',
+    sortBy: 'Sort by',
+    categories: CATEGORIES,
+    sorts: { default: 'Default', new: 'Newest', old: 'Oldest', az: 'Title A–Z', short: 'Quick reads' },
+    found: 'Articles found: {n}',
+    emptyTitle: 'No articles found',
+    emptyText: 'Try a different keyword or clear the filters.',
+    clearFilters: 'Clear filters',
+    loading: 'Loading',
+    loadMore: 'Load More',
+    end: 'You’ve reached the end ✦',
+    readMore: 'Read More',
+    close: 'Close',
+    minutes: '{n} min read',
+    prevPost: 'Previous Post',
+    nextPost: 'Next Post',
+    share: 'Share On',
+  },
+  ru: {
+    locale: 'ru-RU',
+    home: 'Главная',
+    blog: 'Блог',
+    title: 'Наш блог',
+    introTitle: 'Откройте искусство парфюмерии',
+    intro: [
+      'Добро пожаловать в блог Local Face о парфюмерии! Приглашаем вас в увлекательный мир ароматов, где каждая статья — это чувственное путешествие, раскрывающее магию и притягательность духов. Наши ценители ароматов, эксперты и парфюмеры собрали статьи, которые помогут лучше понять и полюбить это искусство.',
+      'В Local Face мы верим, что парфюмерия — это удивительный союз искусства, науки и эмоций. Любовь к изысканным ароматам вдохновила нас собрать статьи, которые пробуждают чувства и помогают глубже ценить это чудо.',
+    ],
+    search: 'Поиск',
+    clear: 'Очистить',
+    filter: 'Категория',
+    sortBy: 'Сортировка',
+    categories: ['Все категории', 'Советы по парфюму', 'Коллекции', 'Ноты аромата', 'История парфюмерии', 'Услуги'],
+    sorts: { default: 'По умолчанию', new: 'Сначала новые', old: 'Сначала старые', az: 'По названию A–Z', short: 'Короткие' },
+    found: 'Найдено статей: {n}',
+    emptyTitle: 'Статьи не найдены',
+    emptyText: 'Попробуйте другое слово или сбросьте фильтры.',
+    clearFilters: 'Сбросить фильтры',
+    loading: 'Загрузка',
+    loadMore: 'Показать ещё',
+    end: 'Это всё ✦',
+    readMore: 'Читать',
+    close: 'Закрыть',
+    minutes: '{n} мин чтения',
+    prevPost: 'Предыдущая статья',
+    nextPost: 'Следующая статья',
+    share: 'Поделиться',
+  },
+  uz: {
+    locale: 'uz-UZ',
+    home: 'Bosh sahifa',
+    blog: 'Blog',
+    title: 'Bizning blog',
+    introTitle: 'Parfyumeriya san’atini kashf eting',
+    intro: [
+      'Local Face parfyumeriya blogiga xush kelibsiz! Sizni hidlarning maftunkor olamiga taklif qilamiz: har bir maqola atirlarning sehri va jozibasini ochib beradigan sayohatdir. Atir ishqibozlari, mutaxassislar va parfyumerlardan iborat jamoamiz bu san’atni yaxshiroq tushunishingiz uchun maqolalar tayyorlagan.',
+      'Local Face’da parfyumeriya san’at, ilm va tuyg‘ularning ajoyib uyg‘unligi deb ishonamiz. Nafis hidlarga bo‘lgan muhabbat bizni his-tuyg‘ularingizni uyg‘otadigan maqolalar to‘plashga ilhomlantirdi.',
+    ],
+    search: 'Qidirish',
+    clear: 'Tozalash',
+    filter: 'Turkum',
+    sortBy: 'Saralash',
+    categories: ['Barcha turkumlar', 'Atir bo‘yicha qo‘llanmalar', 'Atir to‘plamlari', 'Hid notalari', 'Atir tarixi', 'Xizmatlar'],
+    sorts: { default: 'Odatiy', new: 'Eng yangi', old: 'Eng eski', az: 'Nomi A–Z', short: 'Qisqa maqolalar' },
+    found: 'Topilgan maqolalar: {n}',
+    emptyTitle: 'Maqola topilmadi',
+    emptyText: 'Boshqa so‘z yozing yoki filtrlarni tozalang.',
+    clearFilters: 'Filtrlarni tozalash',
+    loading: 'Yuklanmoqda',
+    loadMore: 'Yana ko‘rsatish',
+    end: 'Hammasi shu ✦',
+    readMore: 'Batafsil',
+    close: 'Yopish',
+    minutes: '{n} daqiqalik o‘qish',
+    prevPost: 'Oldingi maqola',
+    nextPost: 'Keyingi maqola',
+    share: 'Ulashish',
+  },
+}
+
+// category(name) translates a category that is stored in English in posts.js
+for (const lang of Object.values(texts)) {
+  lang.category = (name) => lang.categories[CATEGORIES.indexOf(name)] ?? name
+}
+
+export const useBlogText = () => texts[useI18n().lang]

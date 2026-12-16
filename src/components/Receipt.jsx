@@ -8,7 +8,7 @@ export default function Receipt({ order }) {
   const [copy, setCopy] = useState('Copy receipt')
   const text = [
     'Local Face · ' + t('Demo receipt') + ' #' + order.id,
-    order.date.toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US'),
+    order.date.toLocaleString({ ru: 'ru-RU', uz: 'uz-UZ' }[lang] ?? 'en-US'),
     '',
     ...order.lines.map(row => t(row.product.name) + ' · ' + row.ml + ' ' + t('ml') + ' × ' + row.qty + ' — ' + money(row.product.price * row.qty)),
     '',

@@ -1,16 +1,29 @@
 import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { useCart } from '../hooks/useCart'
+import { useFavorites } from '../hooks/useFavorites'
+import { useTranslete } from '../hooks/useTranslete'
+import { products } from '../data/shopProducts'
 import { useI18n } from './useI18n.js'
 import { languages, translations } from '../data/i18n.js'
 import { SearchIcon, UserIcon, HeartIcon, BagIcon, MenuIcon } from './icons.jsx'
 import logo from '../assets/logo.svg'
 
 const navLinks = [
-  ['home', '#home'],
-  ['shop', '#shop'],
-  ['about', '#about'],
-  ['services', '#collections'],
-  ['blog', '#blog'],
+  ['home', '/'],
+  ['shop', '/products'],
+  ['about', '/#about'],
+  ['services', '/#collections'],
+  ['blog', '/blog'],
 ]
+
+// underline colour on the page you are on (section links like /#about are never "active")
+const NavItem = ({ to, className = '', ...props }) =>
+  to.includes('#') ? (
+    <Link to={to} className={className} {...props} />
+  ) : (
+    <NavLink to={to} end={to === '/'} className={({ isActive }) => `${className} ${isActive ? 'text-accent' : ''}`} {...props} />
+  )
 
 // EN | RU | UZ switch
 export function LanguageSwitcher({ className = '' }) {
@@ -56,8 +69,15 @@ function IconButton({ label, active, count, onClick, children, className = '' })
 
 const field = 'h-10 rounded-[10px] bg-field px-3 text-base font-medium text-white outline-none placeholder:text-white/30 focus:ring-1 focus:ring-accent'
 
-export default function Header({ query, setQuery, wishCount, bagCount, clearBag }) {
+export default function Header() {
   const { t, fill } = useI18n()
+  const shop = useTranslete()
+  const { lines, count: bagCount, clear: clearBag } = useCart()
+  const { saved } = useFavorites()
+  const wishCount = saved.length
+  const navigate = useNavigate()
+  const { key } = useLocation()
+  const [query, setQuery] = useState('')
   const [menu, setMenu] = useState(false)
   const [panel, setPanel] = useState(null) // 'search' | 'user' | 'wish' | 'bag'
   const [user, setUser] = useState(null)
@@ -83,6 +103,14 @@ export default function Header({ query, setQuery, wishCount, bagCount, clearBag 
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  // a click on a link inside a panel or the menu closes it
+  const [openedAt, setOpenedAt] = useState(key)
+  if (openedAt !== key) {
+    setOpenedAt(key)
+    setPanel(null)
+    setMenu(false)
+  }
+
   const toggle = (name) => {
     setMenu(false)
     setPanel((p) => (p === name ? null : name))
@@ -91,7 +119,7 @@ export default function Header({ query, setQuery, wishCount, bagCount, clearBag 
   const submitSearch = (e) => {
     e.preventDefault()
     setPanel(null)
-    document.getElementById('shop')?.scrollIntoView()
+    navigate(query.trim() ? `/products?q=${encodeURIComponent(query.trim())}` : '/products')
   }
 
   const submitLogin = (e) => {
@@ -106,15 +134,15 @@ export default function Header({ query, setQuery, wishCount, bagCount, clearBag 
   return (
     <header className={`sticky top-0 z-50 transition-colors duration-300 ${solid ? 'bg-black/85 backdrop-blur-md' : 'bg-transparent'}`}>
       <div className="wrap grid h-(--header-h) grid-cols-[1fr_auto] items-center gap-4 lg:grid-cols-[1fr_auto_1fr] lg:gap-8">
-        <a href="#home" className="flex h-[41px] w-fit items-center" aria-label="Local Face">
+        <Link to="/" className="flex h-[41px] w-fit items-center" aria-label="Local Face">
           <img src={logo} alt="Local Face" width="172" height="27" className="h-[22px] w-auto lg:h-[27px]" />
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-10 text-base font-medium xl:gap-[70px] lg:flex">
-          {navLinks.map(([key, href]) => (
-            <a key={key} href={href} className="whitespace-nowrap transition hover:text-accent">
+          {navLinks.map(([key, to]) => (
+            <NavItem key={key} to={to} className="whitespace-nowrap transition hover:text-accent">
               {t.nav[key]}
-            </a>
+            </NavItem>
           ))}
         </nav>
 
@@ -188,16 +216,37 @@ export default function Header({ query, setQuery, wishCount, bagCount, clearBag 
                 </form>
               ))}
 
-            {panel === 'wish' && <p>{fill(t.header.wishInfo, { n: wishCount })}</p>}
+            {panel === 'wish' &&
+              (wishCount ? (
+                <div>
+                  <p>{fill(t.header.wishInfo, { n: wishCount })}</p>
+                  <ul className="mt-3 flex flex-wrap gap-3">
+                    {saved.map((slug) => (
+                      <li key={slug}>
+                        <Link to={`/products/${slug}`} className="block rounded-[10px] border border-white/20 px-3 py-2 hover:border-accent hover:text-accent">
+                          {shop.t(products.find((p) => p.slug === slug).name)}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : (
+                <p>{t.header.wishEmpty}</p>
+              ))}
 
             {panel === 'bag' && (
               <div className="flex items-center justify-between gap-4">
                 <p>{fill(t.header.bagInfo, { n: bagCount })}</p>
-                {bagCount > 0 && (
-                  <button onClick={clearBag} className="h-10 rounded-[10px] border border-white px-5 font-bold transition hover:border-accent hover:text-accent">
-                    {t.header.clearBag}
-                  </button>
-                )}
+                <div className="flex gap-3">
+                  <Link to="/cart" className="flex h-10 items-center rounded-[10px] bg-accent px-5 font-bold">
+                    {t.header.openBag}
+                  </Link>
+                  {lines.length > 0 && (
+                    <button onClick={clearBag} className="h-10 rounded-[10px] border border-white px-5 font-bold transition hover:border-accent hover:text-accent">
+                      {t.header.clearBag}
+                    </button>
+                  )}
+                </div>
               </div>
             )}
           </div>
@@ -208,10 +257,10 @@ export default function Header({ query, setQuery, wishCount, bagCount, clearBag 
       {menu && (
         <nav className="absolute inset-x-0 top-full border-t border-white/10 bg-black lg:hidden">
           <div className="wrap flex flex-col gap-5 py-6 text-lg font-medium">
-            {navLinks.map(([key, href]) => (
-              <a key={key} href={href} onClick={() => setMenu(false)} className="transition hover:text-accent">
+            {navLinks.map(([key, to]) => (
+              <NavItem key={key} to={to} onClick={() => setMenu(false)} className="transition hover:text-accent">
                 {t.nav[key]}
-              </a>
+              </NavItem>
             ))}
             <div className="flex items-center gap-6 border-t border-white/10 pt-5">
               <IconButton label={t.header.search} onClick={() => toggle('search')}>

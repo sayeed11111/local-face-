@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { useTranslete } from '../hooks/useTranslete'
-import LanguagePicker from './LanguagePicker'
 
 export default function ProductTrail({ product, cart = false }) {
   const { t } = useTranslete()
@@ -11,6 +10,5 @@ export default function ProductTrail({ product, cart = false }) {
       {cart && <><span>/</span><span>{t('Bag')}</span></>}
       {product && <><span>/</span><span className="font-light">{t(product.name)}</span></>}
     </p>
-    <LanguagePicker />
   </div>
 }

@@ -1,3 +1,4 @@
+import { Link, useNavigate } from 'react-router-dom'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Navigation, A11y } from 'swiper/modules'
 import 'swiper/css'
@@ -5,6 +6,9 @@ import { useI18n } from '../components/useI18n.js'
 import { CaretIcon, HeartIcon, BagIcon } from '../components/icons.jsx'
 import { products, formatPrice } from '../data/products.js'
 import { articles } from '../data/articles.js'
+import { useCart } from '../hooks/useCart'
+import { useFavorites } from '../hooks/useFavorites'
+import { useTranslete } from '../hooks/useTranslete'
 
 import heroBg from '../assets/home/hero-bg.webp'
 import heroBottle from '../assets/home/hero-bottle.webp'
@@ -27,8 +31,6 @@ const COLLECTION_ROWS = [
   { cols: 'md:grid-cols-[558fr_632fr] md:gap-[46px]', ratio: 'md:aspect-[1236/480]', label: 'md:bottom-[35px]', items: [[2, c3], [3, c4]] },
   { cols: 'md:grid-cols-[320fr_436fr_392fr] md:gap-[44px]', ratio: 'md:aspect-[1236/480]', label: 'md:bottom-[38px]', items: [[4, c5], [5, c6], [6, c7]] },
 ]
-
-const scrollToId = (id) => document.getElementById(id)?.scrollIntoView()
 
 // Decorative blurred light from the Figma (exported image, placed exactly as in the 1440px design)
 const decor = (x, y, w, h) => ({ left: `calc(50% - ${720 - x}px)`, top: y, width: w, height: h })
@@ -77,8 +79,17 @@ function Slider({ name, items, breakpoints, render, className = '' }) {
   )
 }
 
-function ProductCard({ product, wished, inBag, onWish, onAdd }) {
+function ProductCard({ product }) {
   const { t, fill } = useI18n()
+  const shop = useTranslete()
+  const { lines, add, change } = useCart()
+  const { saved, toggle } = useFavorites()
+  const wished = saved.includes(product.slug)
+  const line = lines.find((l) => l.slug === product.slug && l.ml === product.volume)
+  const inBag = Boolean(line)
+  const onWish = () => toggle(product.slug)
+  const onAdd = () => (line ? change(line.id, 0) : add(product.slug, product.volume, 1))
+  const page = `/products/${product.slug}`
   // On a computer the two small buttons appear on hover; on phones they are always visible.
   const action = (on) =>
     `flex size-9 items-center justify-center rounded-full bg-black/60 backdrop-blur transition hover:text-accent ${
@@ -97,8 +108,10 @@ function ProductCard({ product, wished, inBag, onWish, onAdd }) {
           <BagIcon className="size-5" />
         </button>
       </div>
-      <img src={product.image} alt={product.name} loading="lazy" className="mx-auto aspect-[250/360] w-full object-contain transition duration-500 group-hover:scale-[1.03]" />
-      <h3 className="px-4 text-xl font-medium leading-[27px]">{product.name}</h3>
+      <Link to={page} className="block">
+        <img src={product.image} alt="" loading="lazy" className="mx-auto aspect-[250/360] w-full object-contain transition duration-500 group-hover:scale-[1.03]" />
+        <h3 className="px-4 text-xl font-medium leading-[27px]">{shop.t(product.name)}</h3>
+      </Link>
       <p className="mt-2 text-base leading-[22px]">
         <span className="font-bold text-accent">{formatPrice(product.price)}</span>
         <span className="ml-3 font-light">{fill(t.common.volume, { n: product.volume })}</span>
@@ -116,20 +129,19 @@ function ArticleCard({ article }) {
       <h3 className="mt-8 text-xl font-bold leading-[27px] lg:mt-[55px]">{text.title}</h3>
       <p className="mt-[5px] text-base leading-[22px]">{text.text}</p>
       <div className="mt-auto pt-6">
-        {/* TODO: link to the Blog post page when routing is added */}
-        <button type="button" className="h-9 w-[141px] rounded-[10px] border border-white text-sm font-bold transition hover:border-accent hover:text-accent">
+        <Link to={`/blog?post=${article.post}`} className="flex h-9 w-[141px] items-center justify-center rounded-[10px] border border-white text-sm font-bold transition hover:border-accent hover:text-accent">
           {t.common.readMore}
-        </button>
+        </Link>
       </div>
     </article>
   )
 }
 
-export default function Home({ query = '', wishlist, toggleWish, bag, addToBag }) {
+export default function Home() {
   const { t } = useI18n()
   const home = t.home
-  const q = query.trim().toLowerCase()
-  const shownProducts = products.filter((p) => p.name.toLowerCase().includes(q))
+  const navigate = useNavigate()
+  const openShop = () => navigate('/products')
 
   return (
     <main className="pb-24 lg:pb-[167px]">
@@ -140,7 +152,7 @@ export default function Home({ query = '', wishlist, toggleWish, bag, addToBag }
           <div className="lg:max-w-[752px] lg:flex-1">
             <h1 className="text-[40px] font-light leading-[1.12] sm:text-5xl lg:text-[60px] lg:leading-[67px]">{home.hero.title}</h1>
             <p className="mt-[14px] max-w-[530px] text-lg font-light leading-[1.35] sm:text-2xl">{home.hero.text}</p>
-            <Button className="mt-10 lg:mt-24" onClick={() => scrollToId('shop')}>
+            <Button className="mt-10 lg:mt-24" onClick={openShop}>
               {t.common.shopNow}
             </Button>
           </div>
@@ -180,31 +192,18 @@ export default function Home({ query = '', wishlist, toggleWish, bag, addToBag }
       <section id="shop" className="wrap relative pt-24 lg:pt-[145px]">
         <SectionTitle>{home.best.title}</SectionTitle>
         <div className="mt-10 lg:mt-[55px]">
-          {shownProducts.length === 0 ? (
-            <p className="py-20 text-center text-white/60">{t.header.noResults}</p>
-          ) : (
-            <Slider
-              key={q}
-              name="prod"
-              className="gap-2.5"
-              items={shownProducts}
-              breakpoints={{
-                0: { slidesPerView: 1.25, spaceBetween: 16 },
-                520: { slidesPerView: 2, spaceBetween: 20 },
-                860: { slidesPerView: 3, spaceBetween: 28 },
-                1200: { slidesPerView: 4, spaceBetween: 37 },
-              }}
-              render={(p) => (
-                <ProductCard
-                  product={p}
-                  wished={wishlist.includes(p.id)}
-                  inBag={bag.includes(p.id)}
-                  onWish={() => toggleWish(p.id)}
-                  onAdd={() => addToBag(p.id)}
-                />
-              )}
-            />
-          )}
+          <Slider
+            name="prod"
+            className="gap-2.5"
+            items={products}
+            breakpoints={{
+              0: { slidesPerView: 1.25, spaceBetween: 16 },
+              520: { slidesPerView: 2, spaceBetween: 20 },
+              860: { slidesPerView: 3, spaceBetween: 28 },
+              1200: { slidesPerView: 4, spaceBetween: 37 },
+            }}
+            render={(p) => <ProductCard product={p} />}
+          />
         </div>
       </section>
 
@@ -215,12 +214,12 @@ export default function Home({ query = '', wishlist, toggleWish, bag, addToBag }
           {COLLECTION_ROWS.map((row, r) => (
             <div key={r} className={`grid grid-cols-1 gap-4 ${row.cols} ${row.ratio}`}>
               {row.items.map(([i, img]) => (
-                <a key={i} href="#shop" className="group relative block aspect-[4/3] overflow-hidden bg-zinc-900 md:aspect-auto">
+                <Link key={i} to="/products" className="group relative block aspect-[4/3] overflow-hidden bg-zinc-900 md:aspect-auto">
                   <img src={img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                   <span className={`absolute bottom-6 left-[23px] right-5 text-xl font-medium leading-8 [text-shadow:0_1px_10px_rgb(0_0_0/0.45)] md:text-2xl ${row.label}`}>
                     {home.collections.items[i]}
                   </span>
-                </a>
+                </Link>
               ))}
             </div>
           ))}
@@ -235,7 +234,7 @@ export default function Home({ query = '', wishlist, toggleWish, bag, addToBag }
           <div className="relative max-w-[637px] px-6 py-14 md:px-8">
             <h2 className="text-4xl font-medium leading-[1.36] md:text-[50px]">{home.sale.title}</h2>
             <p className="mt-[17px] max-w-[570px] text-lg font-light leading-[27px] md:text-xl">{home.sale.text}</p>
-            <Button className="mt-10 md:mt-[68px]" onClick={() => scrollToId('shop')}>
+            <Button className="mt-10 md:mt-[68px]" onClick={openShop}>
               {t.common.knowMore}
             </Button>
           </div>

@@ -1,63 +1,56 @@
-import { useEffect, useState } from 'react'
+// All pages of the site are listed here. Add a new page: make the file, then add one <Route>.
+import { lazy, Suspense, useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 
-// Home page (EN / RU / UZ)
 import { I18nProvider } from './components/i18n.jsx'
-import Header from './components/Header.jsx'
-import Footer from './components/Footer.jsx'
-import Home from './pages/Home.jsx'
-
-// Shop pages (products, product detail, cart)
 import { Cart, useBagState } from './hooks/useCart'
-import { Language } from './hooks/useTranslete'
 import { Favorites, useFavoritesState } from './hooks/useFavorites'
+import SiteLayout from './layout/SiteLayout.jsx'
+import Home from './pages/Home.jsx'
+import NotFound from './pages/NotFound.jsx'
 import ProductListPage from './components/ProductListPage'
 import ProductDetailPage from './components/ProductDetailPage'
 import CartPage from './components/CartPage'
 
-function HomePage() {
-  const [query, setQuery] = useState('')
-  const [wishlist, setWishlist] = useState([]) // product ids
-  const [bag, setBag] = useState([]) // product ids
+// loaded only when opened
+const BlogPage = lazy(() => import('./blog/BlogPage.jsx'))
+const AdminPage = lazy(() => import('./admin/AdminPage.jsx'))
 
-  const toggleWish = (id) => setWishlist((w) => (w.includes(id) ? w.filter((x) => x !== id) : [...w, id]))
-  const addToBag = (id) => setBag((b) => (b.includes(id) ? b.filter((x) => x !== id) : [...b, id]))
-
-  return (
-    <I18nProvider>
-      {/* overflow-x-clip: decorative blurred lights may be wider than the screen */}
-      <div className="min-h-screen overflow-x-clip">
-        <Header query={query} setQuery={setQuery} wishCount={wishlist.length} bagCount={bag.length} clearBag={() => setBag([])} />
-        <Home query={query} wishlist={wishlist} toggleWish={toggleWish} bag={bag} addToBag={addToBag} />
-        <Footer />
-      </div>
-    </I18nProvider>
-  )
+// a new page starts at the top; a link like /#about scrolls to that section
+function useScrollOnNavigate() {
+  const { key, hash } = useLocation()
+  useEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1))
+    if (target) target.scrollIntoView()
+    else window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [key, hash])
 }
 
 export default function App() {
   const favorites = useFavoritesState()
   const bag = useBagState()
   const { pathname } = useLocation()
-  const [lang, setLang] = useState(() => {
-    try { return localStorage.getItem('local-face.lang') === 'ru' ? 'ru' : 'en' }
-    catch { return 'en' }
-  })
-  useEffect(() => {
-    document.documentElement.lang = lang
-    try { localStorage.setItem('local-face.lang', lang) } catch { /* Private browsing */ }
-  }, [lang])
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
-  return <Language.Provider value={[lang, setLang]}>
-    <Cart.Provider value={bag}>
-      <Favorites.Provider value={favorites}>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/cart" element={<CartPage />} />
-          <Route path="/products" element={<ProductListPage />} />
-          <Route path="/products/:slug" element={<ProductDetailPage key={pathname} />} />
-        </Routes>
-      </Favorites.Provider>
-    </Cart.Provider>
-  </Language.Provider>
+  useScrollOnNavigate()
+
+  return (
+    <I18nProvider>
+      <Cart.Provider value={bag}>
+        <Favorites.Provider value={favorites}>
+          <Suspense fallback={<div className="min-h-screen" />}>
+            <Routes>
+              <Route element={<SiteLayout />}>
+                <Route path="/" element={<Home />} />
+                <Route path="/products" element={<ProductListPage />} />
+                <Route path="/products/:slug" element={<ProductDetailPage key={pathname} />} />
+                <Route path="/cart" element={<CartPage />} />
+                <Route path="/blog" element={<BlogPage />} />
+                <Route path="*" element={<NotFound />} />
+              </Route>
+              <Route path="/admin" element={<AdminPage />} />
+            </Routes>
+          </Suspense>
+        </Favorites.Provider>
+      </Cart.Provider>
+    </I18nProvider>
+  )
 }

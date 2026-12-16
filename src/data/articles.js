@@ -8,10 +8,10 @@ import history from '../assets/articles/history.webp'
 
 // Order on the Home page "Latest Articles" slider (first three = Figma Home page).
 export const articles = [
-  { id: 'lavender', image: lavender },
-  { id: 'curating', image: curating },
-  { id: 'rose', image: rose },
-  { id: 'signature', image: signature },
-  { id: 'notes', image: notes },
-  { id: 'history', image: history },
+  { id: 'lavender', post: 4, image: lavender },
+  { id: 'curating', post: 2, image: curating },
+  { id: 'rose', post: 6, image: rose },
+  { id: 'signature', post: 1, image: signature },
+  { id: 'notes', post: 3, image: notes },
+  { id: 'history', post: 5, image: history },
 ]
