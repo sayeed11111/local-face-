@@ -7,7 +7,7 @@ import logo from '../assets/logo.svg'
 import footerBg from '../assets/home/footer-bg.webp'
 
 // links for the "Pages" column: About Us, Shop, Contact Us, Services, Blog
-const pageLinks = ['/about', '/products', { hash: '#contact' }, '/#collections', '/blog']
+const pageLinks = ['/about', '/products', { hash: '#contact' }, '/services', '/blog']
 const YEAR = new Date().getFullYear()
 
 export default function Footer() {

@@ -18,6 +18,7 @@ npm run dev
 | `/cart` | Savat va buyurtma | `src/components/Cart*.jsx` |
 | `/blog` | Blog | `src/blog/` |
 | `/about` | Biz haqimizda | `src/pages/About.jsx` |
+| `/services` | Xizmatlar | `src/pages/Services.jsx` |
 | `/admin` | Admin panel | `src/admin/` |
 
 Header va footer bitta: `src/layout/SiteLayout.jsx`.

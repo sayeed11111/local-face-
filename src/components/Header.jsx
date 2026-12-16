@@ -13,17 +13,14 @@ const navLinks = [
   ['home', '/'],
   ['shop', '/products'],
   ['about', '/about'],
-  ['services', '/#collections'],
+  ['services', '/services'],
   ['blog', '/blog'],
 ]
 
-// underline colour on the page you are on (section links like /#collections are never "active")
-const NavItem = ({ to, className = '', ...props }) =>
-  to.includes('#') ? (
-    <Link to={to} className={className} {...props} />
-  ) : (
-    <NavLink to={to} end={to === '/'} className={({ isActive }) => `${className} ${isActive ? 'text-accent' : ''}`} {...props} />
-  )
+// colours the link of the page you are on
+const NavItem = ({ to, className = '', ...props }) => (
+  <NavLink to={to} end={to === '/'} className={({ isActive }) => `${className} ${isActive ? 'text-accent' : ''}`} {...props} />
+)
 
 // EN | RU | UZ switch
 export function LanguageSwitcher({ className = '' }) {
