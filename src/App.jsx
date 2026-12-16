@@ -3,6 +3,7 @@ import { I18nProvider } from './components/i18n.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
+import OqilPages from './components/OqilPages.jsx'
 
 export default function App() {
   const [query, setQuery] = useState('')
@@ -19,6 +20,7 @@ export default function App() {
         <Header query={query} setQuery={setQuery} wishCount={wishlist.length} bagCount={bag.length} clearBag={() => setBag([])} />
         <Home query={query} wishlist={wishlist} toggleWish={toggleWish} bag={bag} addToBag={addToBag} />
         <Footer />
+        <OqilPages/>
       </div>
     </I18nProvider>
   )
