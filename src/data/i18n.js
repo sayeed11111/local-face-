@@ -207,6 +207,8 @@ export const translations = {
     },
 
     about: {
+      promiseTitle: 'Our Promise',
+      promise: 'Quality, creativity and elegance are at the heart of everything we do. We want every fragrance to become a special part of your day.',
       title: 'About Us',
       intro: 'At Local Face, we believe that perfumes are more than just scents; they are expressions of one’s individuality and style. Our passion for exquisite fragrances led us to curate a collection that captures the essence of diverse personalities, bringing you an unparalleled olfactory experience.',
       storyTitle: 'Our Story',
@@ -450,6 +452,8 @@ export const translations = {
     },
 
     about: {
+      promiseTitle: 'Наше обещание',
+      promise: 'Качество, творчество и элегантность — основа всего, что мы делаем. Мы хотим, чтобы каждый аромат стал особенной частью вашего дня.',
       title: 'О нас',
       intro: 'В Local Face мы верим, что парфюм — это больше, чем просто аромат: это выражение индивидуальности и стиля. Любовь к изысканным ароматам вдохновила нас собрать коллекцию, которая передаёт суть самых разных характеров и дарит вам непревзойдённые ароматные впечатления.',
       storyTitle: 'Наша история',
@@ -693,6 +697,8 @@ export const translations = {
     },
 
     about: {
+      promiseTitle: 'Bizning va’damiz',
+      promise: 'Sifat, ijod va nafislik — har bir ishimizning asosi. Har bir ifor kuningizning alohida qismiga aylanishini istaymiz.',
       title: 'Biz haqimizda',
       intro: 'Local Face’da atir shunchaki hid emas, balki insonning o‘ziga xosligi va uslubining ifodasi, deb hisoblaymiz. Nafis iforlarga bo‘lgan ishtiyoqimiz bizni turli xarakterlar mohiyatini aks ettiruvchi va sizga tengsiz ifor taassurotlarini hadya etuvchi kolleksiya yaratishga undadi.',
       storyTitle: 'Bizning tariximiz',

@@ -12,12 +12,12 @@ import logo from '../assets/logo.svg'
 const navLinks = [
   ['home', '/'],
   ['shop', '/products'],
-  ['about', '/#about'],
+  ['about', '/about'],
   ['services', '/#collections'],
   ['blog', '/blog'],
 ]
 
-// underline colour on the page you are on (section links like /#about are never "active")
+// underline colour on the page you are on (section links like /#collections are never "active")
 const NavItem = ({ to, className = '', ...props }) =>
   to.includes('#') ? (
     <Link to={to} className={className} {...props} />

@@ -7,6 +7,7 @@ import { Cart, useBagState } from './hooks/useCart'
 import { Favorites, useFavoritesState } from './hooks/useFavorites'
 import SiteLayout from './layout/SiteLayout.jsx'
 import Home from './pages/Home.jsx'
+import About from './pages/About.jsx'
 import NotFound from './pages/NotFound.jsx'
 import ProductListPage from './components/ProductListPage'
 import ProductDetailPage from './components/ProductDetailPage'
@@ -40,6 +41,7 @@ export default function App() {
             <Routes>
               <Route element={<SiteLayout />}>
                 <Route path="/" element={<Home />} />
+                <Route path="/about" element={<About />} />
                 <Route path="/products" element={<ProductListPage />} />
                 <Route path="/products/:slug" element={<ProductDetailPage key={pathname} />} />
                 <Route path="/cart" element={<CartPage />} />
