@@ -380,6 +380,7 @@ export const fmtDate = (iso, locale = "en-US") =>
   });
 
 export const readMinutes = (post) => {
+  if (post.minutes) return post.minutes;
   const text = [
     post.excerpt,
     ...post.body.flatMap((b) => [

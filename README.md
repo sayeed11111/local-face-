@@ -17,6 +17,7 @@ npm run dev
 | `/products`, `/products/:slug` | Do'kon va mahsulot | `src/components/Product*.jsx` |
 | `/cart` | Savat va buyurtma | `src/components/Cart*.jsx` |
 | `/blog` | Blog | `src/blog/` |
+| `/blog/:id` | Maqola sahifasi | `src/blog/journal/` |
 | `/about` | Biz haqimizda | `src/pages/About.jsx` |
 | `/services` | Xizmatlar | `src/pages/Services.jsx` |
 | `/admin` | Admin panel | `src/admin/` |

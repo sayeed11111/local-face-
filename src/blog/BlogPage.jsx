@@ -1,19 +1,22 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { CATEGORIES, POSTS, SORTS, readMinutes } from "./posts.js";
 import PostModal from "./PostModal.jsx";
+import { JOURNAL_CARDS } from "./journal/cards.js";
 import { BlogCard, Dropdown, SkeletonCard } from "./BlogParts.jsx";
 import { SearchIcon } from "./Icons.jsx";
 import { useReveal } from "./useReveal.js";
 import { useBlogText } from "./texts.js";
 import "./blog.css";
 
+const ALL = [...POSTS, ...JOURNAL_CARDS];
 const PAGE = 6; // Figma'da 6 ta karta, qolgani "Load More" bilan
 const collage = `${import.meta.env.BASE_URL}images/collage.jpg`;
 
 export default function BlogPage() {
   const text = useBlogText();
   const [params] = useSearchParams(); // /blog?post=2 opens that article (the Home page links here)
+  const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState(CATEGORIES[0]);
   const [sort, setSort] = useState("default");
@@ -62,7 +65,7 @@ export default function BlogPage() {
       CATEGORIES.map((c, i) => ({
         id: c,
         label: text.categories[i],
-        count: i === 0 ? POSTS.length : POSTS.filter((p) => p.category === c).length,
+        count: i === 0 ? ALL.length : ALL.filter((p) => p.category === c).length,
       })),
     [text]
   );
@@ -75,7 +78,7 @@ export default function BlogPage() {
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const l = POSTS.filter(
+    const l = ALL.filter(
       (p) =>
         (cat === CATEGORIES[0] || p.category === cat) &&
         (!q || `${p.title} ${p.excerpt} ${p.category}`.toLowerCase().includes(q))
@@ -107,9 +110,11 @@ export default function BlogPage() {
     }, 700);
   };
 
+  // journal articles have their own page, the others open on top of the list
   const openPost = useCallback((post, el) => {
-    setActive({ post, from: el ? el.getBoundingClientRect() : null });
-  }, []);
+    if (post.to) navigate(post.to);
+    else setActive({ post, from: el ? el.getBoundingClientRect() : null });
+  }, [navigate]);
   const closePost = useCallback(() => setActive(null), []);
   const goPost = useCallback((post) => setActive({ post, from: null }), []);
 
@@ -234,7 +239,7 @@ export default function BlogPage() {
       </main>
 
       {active && (
-        <PostModal post={active.post} from={active.from} list={list} onClose={closePost} onGo={goPost} />
+        <PostModal post={active.post} from={active.from} list={list.filter((p) => !p.to)} onClose={closePost} onGo={goPost} />
       )}
     </div>
   );
